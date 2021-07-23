@@ -7,3 +7,49 @@ To use an Icon in your text, it works the same for Base Icons and Custom Icons: 
     "DESCRIPTION": "Deal !D! [FireIcon] damage."
   }
 ```
+
+### Making custom icons
+To make a custom icon, first, define the icon class by extending AbstractDamageTypeIcon
+```Java
+public class CoolIcon extends AbstractDamageTypeIcon {
+
+    private static CoolIcon singleton;
+
+    public static CoolIcon get()
+    {
+        if (singleton == null) {
+            singleton = new CoolIcon();
+        }
+        return singleton;
+    }
+
+
+    @Override
+    public String name() {
+        return "YourModIDCool";
+    }
+
+    @Override
+    public int getImgSize() {
+        return theSizeOfYourImage;
+    }
+
+    @Override
+    public TextureAtlas.AtlasRegion getTexture() {
+        Texture tex = TextureLoader.getTexture("YourModResources/images/icons/Cool.png");
+        return new TextureAtlas.AtlasRegion(tex, 0, 0, IMG_SIZE, IMG_SIZE);
+    }
+}
+```
+
+Then, add your new Icon to the DamageTypeIconHelper during receivePostInitialize
+```Java
+    @Override
+    public void receivePostInitialize() {
+        //Add Icon
+        if (Loader.isModLoaded("IconsAddon")) {
+            IconsAddonMod.DamageTypeIconHelper.add(CoolIcon.get());
+        }
+        
+        ...
+    }

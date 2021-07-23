@@ -27,6 +27,14 @@ To use an Icon in your text, it works the same for Base Icons and Custom Icons: 
     "DESCRIPTION": "Icons work at the end of a sentence with a space before the period [RunningIcon] ."
   },
 ```
+**Powers**
+With a power, the icon will appear before the image for the power
+```Json
+  "YourModID:FancyPower": {
+    "NAME": "Power Name [IceIcon]",
+    "DESCRIPTIONS": ["Icons also work in here."]
+  },
+```
 
 ### Making custom icons
 To make a custom icon, first, define the icon class by extending AbstractDamageTypeIcon. Your tag will automatically be generated based off the name. In this example code, the tag will be [YourModIDCoolIcon]

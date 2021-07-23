@@ -1,11 +1,31 @@
 ### Using Icons in Descriptions
 Icons can be added to the descriptions of Cards, Tooltips, and probably other things I didn't test yet...
 To use an Icon in your text, it works the same for Base Icons and Custom Icons: Simply add the icon tag to the text string
+
+Card
 ```Json
   "YourModID:Strike": {
     "NAME": "Strike",
     "DESCRIPTION": "Deal !D! [FireIcon] damage."
   }
+```
+Keywords
+```Json
+  {
+    "PROPER_NAME": "Augmented [GearIcon]",
+    "NAMES": [
+      "augmented"
+    ],
+    "DESCRIPTION": "This card has #yBoosters attached to it."
+  },
+  {
+    "PROPER_NAME": "Forcefully Upgrade [IncreaseIcon]",
+    "NAMES": [
+      "Forcefully Upgrade",
+      "forcefully_upgrade"
+    ],
+    "DESCRIPTION": "#yUpgrades a card, bypassing most upgrade restrictions. Allows upgrading most cards #bany #bnumber of times."
+  },
 ```
 
 ### Making custom icons

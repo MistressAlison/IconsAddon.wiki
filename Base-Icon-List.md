@@ -41,7 +41,6 @@ Icon | Key
 ![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Gear.png) | [GearIcon]
 ![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Heart.png) | [HeartIcon]
 ![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Increase.png) | [IncreaseIcon]
-![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Infatuated.png) | [InfatuatedIcon]
 ![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Music.png) | [MusicIcon]
 ![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Repeat.png) | [RepeatIcon]
 ![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Running.png) | [RunningIcon]

@@ -62,9 +62,8 @@ public class CoolIcon extends AbstractDamageTypeIcon {
     }
 
     @Override
-    public TextureAtlas.AtlasRegion getTexture() {
-        Texture tex = TextureLoader.getTexture("YourModResources/images/icons/Cool.png");
-        return new TextureAtlas.AtlasRegion(tex, 0, 0, IMG_SIZE, IMG_SIZE);
+    public Texture getTexture() {
+        return TextureLoader.getTexture("YourModResources/images/icons/Cool.png");
     }
 }
 ```

@@ -9,7 +9,7 @@ To use an Icon in your text, it works the same for Base Icons and Custom Icons: 
 ```
 
 ### Making custom icons
-To make a custom icon, first, define the icon class by extending AbstractDamageTypeIcon
+To make a custom icon, first, define the icon class by extending AbstractDamageTypeIcon. Your tag will automatically be generated based off the name. In this example code, the tag will be [YourModIDCoolIcon]
 ```Java
 public class CoolIcon extends AbstractDamageTypeIcon {
 

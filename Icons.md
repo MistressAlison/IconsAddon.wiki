@@ -38,7 +38,7 @@ To use an Icon in your text, it works the same for Base Icons and Custom Icons: 
 ### Making custom icons
 To make a custom icon, first, define the icon class by extending AbstractDamageTypeIcon. Your tag will automatically be generated based off the name. In this example code, the tag will be [YourModIDCoolIcon]
 ```Java
-public class CoolIcon extends AbstractDamageTypeIcon {
+public class CoolIcon extends AbstractCustomIcon {
 
     private static CoolIcon singleton;
 
@@ -68,13 +68,13 @@ public class CoolIcon extends AbstractDamageTypeIcon {
 }
 ```
 
-Then, add your new Icon to the DamageTypeIconHelper during receivePostInitialize
+Then, add your new Icon to the CustomIconHelper during receivePostInitialize
 ```Java
     @Override
     public void receivePostInitialize() {
         //Add Icon
         if (Loader.isModLoaded("IconsAddon")) {
-            IconsAddonMod.DamageTypeIconHelper.add(CoolIcon.get());
+            CustomIconHelper.addIcon(CoolIcon.get());
         }
         
         ...

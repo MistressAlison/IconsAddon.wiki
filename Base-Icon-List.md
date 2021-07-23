@@ -1,3 +1,11 @@
 Icon | Key
 --- | ---
 ![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Bleed.png) | [BleedIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Blind.png) | [BlindIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Dark.png) | [DarkIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Dazed.png) | [DazedIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Death.png) | [DeathIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Decrease.png) | [DecreaseIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Drain.png) | [DrainIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Earth.png) | [EarthIcon]
+![](https://github.com/MistressAlison/IconsAddon/blob/master/IconsAddon/src/main/resources/IconsAddonResources/images/icons/Electric.png) | [ElectricIcon]

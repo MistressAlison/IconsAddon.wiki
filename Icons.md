@@ -12,19 +12,19 @@ Card
 Keywords
 ```Json
   {
-    "PROPER_NAME": "Augmented [GearIcon]",
+    "PROPER_NAME": "Keyword [GearIcon]",
     "NAMES": [
-      "augmented"
+      "keyword"
     ],
-    "DESCRIPTION": "This card has #yBoosters attached to it."
+    "DESCRIPTION": "[HeartIcon] Icons work here too."
   },
   {
-    "PROPER_NAME": "Forcefully Upgrade [IncreaseIcon]",
+    "PROPER_NAME": "Multiword Keyword [IncreaseIcon]",
     "NAMES": [
-      "Forcefully Upgrade",
-      "forcefully_upgrade"
+      "Multiword Keyword",
+      "multiword_keyword"
     ],
-    "DESCRIPTION": "#yUpgrades a card, bypassing most upgrade restrictions. Allows upgrading most cards #bany #bnumber of times."
+    "DESCRIPTION": "Icons work at the end of a sentence with a space before the period [RunningIcon] ."
   },
 ```
 

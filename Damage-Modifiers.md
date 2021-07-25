@@ -81,10 +81,10 @@ The hooks provided are as follows.
 ```
 
 ### Example Modifier
-This modifier 
+This modifier ignores Block and applies Poison instead of dealing damage to the target. It also adds a Poison keyword and descriptor to the card using Icons
 ```Java
 public class PoisonDamage extends AbstractDamageModifier {
-    public static final String ID = YourModID.makeID("PoisonDamage ");
+    public static final String ID = YourModID.makeID("PoisonDamage");
     public final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
 
     TooltipInfo poisonTooltip = null;

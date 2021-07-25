@@ -112,8 +112,9 @@ public class PoisonDamage extends AbstractDamageModifier {
     public String getCardDescriptor() {
         return cardStrings.NAME;
     }
-}```
-Accompanying Json
+}
+```
+**Accompanying Json**
 ```Json
   "YourModID:PoisonDamage": {
     "NAME": "Poison",

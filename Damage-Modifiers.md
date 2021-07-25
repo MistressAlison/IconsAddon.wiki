@@ -12,7 +12,7 @@ To use a Damage Modifier on a card, stance, relic, orb, etc, first add the Damag
         DamageModifierManager.addModifier(this, new FireDamage());
     }
 ```
-Then any time you want your object to use its modified damage, bind the card to the damage info,
+Then any time you want your object to use its modified damage, bind the card to the damage info *OR* the action.
 ```Java
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {

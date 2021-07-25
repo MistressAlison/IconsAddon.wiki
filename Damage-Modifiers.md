@@ -20,7 +20,7 @@ Then any time you want your object to use its modified damage, bind the object t
     }
 ```
 
-DamageModifierHelper.java comes packaged with bound versions of all Base Game damage actions. If you have a custom damage action that **does not take a DamageInfo param**, instead bind the object to the action
+DamageModifierHelper.java comes packaged with bound versions of all Base Game damage actions. If you have a custom damage action that **does not take a DamageInfo param**, instead bind the object to the action. When the actions creates the DamageInfo in it's update() function, it will bind automatically.
 ```Java
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {

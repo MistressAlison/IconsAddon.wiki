@@ -1,8 +1,39 @@
 ### Making Damage Modifiers
 
-To make a custom damage modifier, simply extend AbstractDamageModifier and override the functions you wish to use. The hooks provided are as follows.
+To make a custom damage modifier, simply extend AbstractDamageModifier and override the functions you wish to use. 
+
+### Using Damage Modifiers
+
+To use a Damage Modifier on a card, stance, relic, orb, etc, first add the Damage Modifier to the card when it is initialized
 ```Java
-public boolean ignoresBlock() {
+    public ShadeFist() {
+        super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
+        baseDamage = damage = DAMAGE;
+        DamageModifierManager.addModifier(this, new FireDamage());
+    }
+```
+Then any time you want your object to use its modified damage, bind the card to the damage info,
+```Java
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        this.addToBot(new DamageAction(m, DamageModifierHelper.makeBoundDamageInfo(this, p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
+    }
+```
+
+DamageModifierHelper.java comes packages with bound versions of all Base Game damage actions. If your custom damage action does not take a DamageInfo, instead bind the card to the action
+```Java
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        MyComplicatedAction action = new MyComplicatedAction(p, p.hand.size(), getAverageMonsterHP(), true);
+        DamageModifierHelper.bindAction(this, action)
+        this.addToBot(action);
+    }
+```
+
+### All Hooks
+The hooks provided are as follows.
+```Java
+    public boolean ignoresBlock() {
         return false;
     }
 

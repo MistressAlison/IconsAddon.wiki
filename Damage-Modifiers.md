@@ -68,7 +68,7 @@ The hooks provided are as follows.
     }
 
     public boolean removeWhenActivated() {
-        return false;
+        return false; //Not yet implemented as of Version 0.0.3
     }
 
     protected void addToTop(AbstractGameAction action) {

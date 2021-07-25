@@ -79,3 +79,44 @@ The hooks provided are as follows.
         AbstractDungeon.actionManager.addToBottom(action);
     }
 ```
+
+### Example Modifier
+This modifier 
+```Java
+public class PoisonDamage extends AbstractDamageModifier {
+    public static final String ID = YourModID.makeID("PoisonDamage ");
+    public final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
+
+    TooltipInfo poisonTooltip = null;
+
+    @Override
+    public boolean ignoresBlock() {
+        return true;
+    }
+
+    @Override
+    public int onAttackToChangeDamage(DamageInfo info, int damageAmount, AbstractCreature target) {
+        this.addToTop(new ApplyPowerAction(target, AbstractDungeon.player, new PoisonPower(target, AbstractDungeon.player, damageAmount)));
+        return 0;
+    }
+
+    @Override
+    public TooltipInfo getCustomTooltip() {
+        if (poisonTooltip  == null) {
+            poisonTooltip = new TooltipInfo(cardStrings.DESCRIPTION, cardStrings.EXTENDED_DESCRIPTION[0]);
+        }
+        return poisonTooltip;
+    }
+
+    @Override
+    public String getCardDescriptor() {
+        return cardStrings.NAME;
+    }
+}```
+Accompanying Json
+```Json
+  "YourModID:PoisonDamage": {
+    "NAME": "Poison",
+    "DESCRIPTION": "Poison Damage [PoisonIcon]",
+    "EXTENDED_DESCRIPTION": ["Ignores #yBlock and applies #Poison instead of dealing damage."]
+  }```

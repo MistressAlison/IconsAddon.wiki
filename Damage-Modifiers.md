@@ -42,11 +42,11 @@ The hooks provided are as follows.
     }
 
     public float atDamageGive(float damage, DamageType type, AbstractCreature target, AbstractCard card) {
-        return damage;
+        return damage; //Only used for AbstractCard.calculateDamage() as of Version 0.0.3
     }
 
     public float atDamageFinalGive(float damage, DamageType type, AbstractCreature target, AbstractCard card) {
-        return damage;
+        return damage; //Only used for AbstractCard.calculateDamage() as of Version 0.0.3
     }
 
     public void onAttack(DamageInfo info, int damageAmount, AbstractCreature target) {

@@ -71,6 +71,10 @@ The hooks provided are as follows.
         return false;
     }
 
+    public int priority() {
+        return 0;
+    }
+
     protected void addToTop(AbstractGameAction action) {
         AbstractDungeon.actionManager.addToTop(action);
     }

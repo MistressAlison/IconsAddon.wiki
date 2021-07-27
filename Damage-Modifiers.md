@@ -30,6 +30,102 @@ DamageModifierHelper.java comes packaged with bound versions of all Base Game da
     }
 ```
 
+
+
+### Example Modifier
+This modifier ignores Block and applies Poison instead of dealing damage to the target. If the object is a card then it also adds a Poison keyword and descriptor to the card using Icons
+```Java
+public class PoisonDamage extends AbstractDamageModifier {
+    public static final String ID = YourModID.makeID("PoisonDamage");
+    public final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
+
+    TooltipInfo poisonTooltip = null;
+
+    @Override
+    public boolean ignoresBlock() {
+        return true;
+    }
+
+    @Override
+    public int onAttackToChangeDamage(DamageInfo info, int damageAmount, AbstractCreature target) {
+        this.addToTop(new ApplyPowerAction(target, AbstractDungeon.player, new PoisonPower(target, AbstractDungeon.player, damageAmount)));
+        return 0;
+    }
+
+    @Override
+    public TooltipInfo getCustomTooltip() {
+        if (poisonTooltip  == null) {
+            poisonTooltip = new TooltipInfo(cardStrings.DESCRIPTION, cardStrings.EXTENDED_DESCRIPTION[0]);
+        }
+        return poisonTooltip;
+    }
+
+    @Override
+    public String getCardDescriptor() {
+        return cardStrings.NAME;
+    }
+}
+```
+**Accompanying Json**
+```Json
+  "YourModID:PoisonDamage": {
+    "NAME": "Poison",
+    "DESCRIPTION": "Poison Damage [PoisonIcon]",
+    "EXTENDED_DESCRIPTION": ["Ignores #yBlock and applies #Poison instead of dealing damage."]
+  }
+```
+
+### Example Card
+Here an an example card using the above modifier. It deals 4 damage, then deals 4 poison damage.
+```Java
+public class PoisonShock extends AbstractDynamicCard {
+
+    public static final String ID = YourModID.makeID(PoisonShock.class.getSimpleName());
+    public static final String IMG = makeCardPath("PoisonShock.png");
+
+    private static final CardRarity RARITY = CardRarity.COMMON;
+    private static final CardTarget TARGET = CardTarget.ALL_ENEMY;
+    private static final CardType TYPE = CardType.ATTACK;
+    public static final CardColor COLOR = YourColorHere;
+
+    private static final int COST = 1;
+    private static final int DAMAGE = 4;
+    private static final int UPGRADE_PLUS_DMG = 2;
+
+    public PoisonShock() {
+        super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
+        baseDamage = damage = DAMAGE;
+        DamageModifierManager.addModifier(this, new PoisonDamage());
+    }
+
+    // Actions the card should do.
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        //This hit is unbound so it deals normal damage
+        this.addToBot(new DamageAction(m, new DamageInfo(p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
+        //This hit is bound and will do our poison damage
+        this.addToBot(new DamageAction(m, DamageModifierHelper.makeBoundDamageInfo(this, p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_VERTICAL));
+    }
+
+    // Upgraded stats.
+    @Override
+    public void upgrade() {
+        if (!upgraded) {
+            upgradeName();
+            upgradeDamage(UPGRADE_PLUS_DMG);
+            initializeDescription();
+        }
+    }
+}
+```
+**Accompanying Json**
+```Json
+  "YourModID:PoisonShock": {
+    "NAME": "Poison Shock",
+    "DESCRIPTION": "Deal !D! damage. NL Deal !D! [PoisonIcon] damage."
+  },
+```
+
 ### All Hooks
 The hooks provided are as follows.
 ```Java
@@ -82,97 +178,4 @@ The hooks provided are as follows.
     protected void addToBot(AbstractGameAction action) {
         AbstractDungeon.actionManager.addToBottom(action);
     }
-```
-
-### Example Modifier
-This modifier ignores Block and applies Poison instead of dealing damage to the target. If the object is a card then it also adds a Poison keyword and descriptor to the card using Icons
-```Java
-public class PoisonDamage extends AbstractDamageModifier {
-    public static final String ID = YourModID.makeID("PoisonDamage");
-    public final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
-
-    TooltipInfo poisonTooltip = null;
-
-    @Override
-    public boolean ignoresBlock() {
-        return true;
-    }
-
-    @Override
-    public int onAttackToChangeDamage(DamageInfo info, int damageAmount, AbstractCreature target) {
-        this.addToTop(new ApplyPowerAction(target, AbstractDungeon.player, new PoisonPower(target, AbstractDungeon.player, damageAmount)));
-        return 0;
-    }
-
-    @Override
-    public TooltipInfo getCustomTooltip() {
-        if (poisonTooltip  == null) {
-            poisonTooltip = new TooltipInfo(cardStrings.DESCRIPTION, cardStrings.EXTENDED_DESCRIPTION[0]);
-        }
-        return poisonTooltip;
-    }
-
-    @Override
-    public String getCardDescriptor() {
-        return cardStrings.NAME;
-    }
-}
-```
-**Accompanying Json**
-```Json
-  "YourModID:PoisonDamage": {
-    "NAME": "Poison",
-    "DESCRIPTION": "Poison Damage [PoisonIcon]",
-    "EXTENDED_DESCRIPTION": ["Ignores #yBlock and applies #Poison instead of dealing damage."]
-  }
-```
-### Example Card
-Here an an example card using the above modifier. It deals 4 damage, then deals 4 poison damage.
-```Java
-public class PoisonShock extends AbstractDynamicCard {
-
-    public static final String ID = YourModID.makeID(PoisonShock.class.getSimpleName());
-    public static final String IMG = makeCardPath("PoisonShock.png");
-
-    private static final CardRarity RARITY = CardRarity.COMMON;
-    private static final CardTarget TARGET = CardTarget.ALL_ENEMY;
-    private static final CardType TYPE = CardType.ATTACK;
-    public static final CardColor COLOR = YourColorHere;
-
-    private static final int COST = 1;
-    private static final int DAMAGE = 4;
-    private static final int UPGRADE_PLUS_DMG = 2;
-
-    public PoisonShock() {
-        super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
-        baseDamage = damage = DAMAGE;
-        DamageModifierManager.addModifier(this, new PoisonDamage());
-    }
-
-    // Actions the card should do.
-    @Override
-    public void use(AbstractPlayer p, AbstractMonster m) {
-        //This hit is unbound so it deals normal damage
-        this.addToBot(new DamageAction(m, new DamageInfo(p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
-        //This hit is bound and will do our poison damage
-        this.addToBot(new DamageAction(m, DamageModifierHelper.makeBoundDamageInfo(this, p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_VERTICAL));
-    }
-
-    // Upgraded stats.
-    @Override
-    public void upgrade() {
-        if (!upgraded) {
-            upgradeName();
-            upgradeDamage(UPGRADE_PLUS_DMG);
-            initializeDescription();
-        }
-    }
-}
-```
-**Accompanying Json**
-```Json
-  "YourModID:PoisonShock": {
-    "NAME": "Poison Shock",
-    "DESCRIPTION": "Deal !D! damage. NL Deal !D! [PoisonIcon] damage."
-  },
 ```

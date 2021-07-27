@@ -124,4 +124,5 @@ public class PoisonDamage extends AbstractDamageModifier {
     "NAME": "Poison",
     "DESCRIPTION": "Poison Damage [PoisonIcon]",
     "EXTENDED_DESCRIPTION": ["Ignores #yBlock and applies #Poison instead of dealing damage."]
-  }```
+  }
+```

@@ -126,3 +126,53 @@ public class PoisonDamage extends AbstractDamageModifier {
     "EXTENDED_DESCRIPTION": ["Ignores #yBlock and applies #Poison instead of dealing damage."]
   }
 ```
+### Example Card
+Here an an example card using the above modifier. It deals 4 damage, then deals 4 poison damage.
+```Java
+public class PoisonShock extends AbstractDynamicCard {
+
+    public static final String ID = YourModID.makeID(PoisonShock.class.getSimpleName());
+    public static final String IMG = makeCardPath("PoisonShock.png");
+
+    private static final CardRarity RARITY = CardRarity.COMMON;
+    private static final CardTarget TARGET = CardTarget.ALL_ENEMY;
+    private static final CardType TYPE = CardType.ATTACK;
+    public static final CardColor COLOR = YourColorHere;
+
+    private static final int COST = 1;
+    private static final int DAMAGE = 4;
+    private static final int UPGRADE_PLUS_DMG = 2;
+
+    public PoisonShock() {
+        super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
+        baseDamage = damage = DAMAGE;
+        DamageModifierManager.addModifier(this, new PoisonDamage());
+    }
+
+    // Actions the card should do.
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        //This hit is unbound so it deals normal damage
+        this.addToBot(new DamageAction(m, new DamageInfo(p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
+        //This hit is bound and will do our poison damage
+        this.addToBot(new DamageAction(m, DamageModifierHelper.makeBoundDamageInfo(this, p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_VERTICAL));
+    }
+
+    // Upgraded stats.
+    @Override
+    public void upgrade() {
+        if (!upgraded) {
+            upgradeName();
+            upgradeDamage(UPGRADE_PLUS_DMG);
+            initializeDescription();
+        }
+    }
+}
+```
+**Accompanying Json**
+```Json
+  "YourModID:PoisonShock": {
+    "NAME": "Poison Shock",
+    "DESCRIPTION": "Deal !D! damage. NL Deal !D! [PoisonIcon] damage."
+  },
+```

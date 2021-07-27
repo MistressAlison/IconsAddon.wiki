@@ -4,7 +4,7 @@ To make a custom damage modifier, simply extend AbstractDamageModifier and overr
 
 ### Using Damage Modifiers
 
-To use a Damage Modifier on a card, stance, relic, orb, etc, first add the Damage Modifier to the object when it is initialized
+To use a Damage Modifier on a card, stance, relic, orb, etc, first add the Damage Modifier to the object (in this example we add during the initialization)
 ```Java
     public ShadeFist() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);

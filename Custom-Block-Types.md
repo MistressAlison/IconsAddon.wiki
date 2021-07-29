@@ -1,5 +1,5 @@
 ### Making Custom Block Types
-To make a Custom Block Type, simply make a new class that extends AbstractCustomBlockType and override the methods you wish to use
+To make a Custom Block Type, simply make a new class that extends AbstractCustomBlockType and override the methods you wish to use. Your Custom Block should always override getName and getDescription so the Block Manager can display your Block successfully.
 
 ### Using Custom Block Types
 To make your card use a Custom Block Type, simply use the provided GainCustomBlockAction
@@ -8,6 +8,41 @@ To make your card use a Custom Block Type, simply use the provided GainCustomBlo
     public void use(AbstractPlayer p, AbstractMonster m) {
         this.addToBot(new GainCustomBlockAction(new FireBlock(p, block)));
     }
+```
+
+### Example Custom Block Type
+This is an example of a Block Type that only decreases by 5 at the start of your turn, but when it does decrease this way, you gain Vigor equal to the amount lost
+```Java
+public class SpicyBlock extends AbstractCustomBlockType {
+
+    public static final String ID = YourModID.makeID("SpicyBlock");
+    public final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
+
+    public SpicyBlock(AbstractCreature owner, int amount) {
+        super(owner, amount);
+    }
+
+    @Override
+    public int amountLostAtStartOfTurn() {
+        return 5;
+    }
+
+    @Override
+    public void onStartOfTurnBlockLoss(int blockLost) {
+        this.addToBot(new ApplyPowerAction(owner, owner, new VigorPower(owner, blockLost)));
+    }
+
+    @Override
+    public String getName() {
+        return cardStrings.NAME;
+    }
+
+    @Override
+    public String getDescription() {
+        return cardStrings.DESCRIPTION;
+    }
+}
+
 ```
 
 ### All Hooks

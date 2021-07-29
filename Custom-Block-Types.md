@@ -1,5 +1,5 @@
 ### Making Custom Block Types
-To make a Custom Block Type, simply make a new class that extends AbstractCustomBlockType and override the methods you wish to use. Your Custom Block should always override getName and getDescription so the Block Manager can display your Block successfully.
+To make a Custom Block Type, simply make a new class that extends AbstractCustomBlockType and override the methods you wish to use. Your Custom Block always overrides getName and getDescription so the Block Manager can display your Block successfully.
 
 ### Using Custom Block Types
 To make your card use a Custom Block Type, simply use the provided GainCustomBlockAction

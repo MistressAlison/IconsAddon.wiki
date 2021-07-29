@@ -10,6 +10,8 @@ To make your card use a Custom Block Type, simply use the provided GainCustomBlo
     }
 ```
 
+The Block Manager will then add your block to the list of block types for the owner. If the list is not empty, Block Manager will render a power on the creature (placeholder, this will changed to a UI icon with a Tooltip) that shows the list of active blocks and their order. The Block Manager uses a **First In -> Last Out** system. If you add customs blocks 1, 2, 3, then when taking damage, block 3 will be the *first* to be reduced.
+
 ### Example Custom Block Type
 This is an example of a Block Type that only decreases by 5 at the start of your turn, but when it does decrease this way, you gain Vigor equal to the amount lost
 ```Java

@@ -71,7 +71,7 @@ public class PoisonDamage extends AbstractDamageModifier {
   "YourModID:PoisonDamage": {
     "NAME": "Poison",
     "DESCRIPTION": "Poison Damage [PoisonIcon]",
-    "EXTENDED_DESCRIPTION": ["Ignores #yBlock and applies #Poison instead of dealing damage."]
+    "EXTENDED_DESCRIPTION": ["Ignores #yBlock and applies #yPoison instead of dealing damage."]
   }
 ```
 

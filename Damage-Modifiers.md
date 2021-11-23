@@ -1,6 +1,6 @@
 ### Making Damage Modifiers
 
-To make a custom damage modifier, simply extend AbstractDamageModifier and override the functions you wish to use. 
+To make a custom damage modifier, simply create a new class that extends AbstractDamageModifier and override the functions you wish to use. A full list of hooks provided are at the bottom of the page.
 
 ### Using Damage Modifiers
 

@@ -129,7 +129,7 @@ public class PoisonShock extends AbstractDynamicCard {
 ### All Hooks
 The hooks provided are as follows.
 ```Java
-public short priority = 0;
+    public short priority = 0;
     public boolean automaticBindingForCards = true;
 
     public boolean isInherent() {

@@ -161,10 +161,10 @@ public class PoisonDamage extends AbstractDamageModifier {
     }
 
     //Using onAttackToChangeDamage here will grab the damage that would have been dealt and allows us to modify it, returning 0.
-    //Since we have the damage amount at this point, we can also simply apply the Poison to the target equal this amount.
+    //Since we have the damage amount at this point, we can also simply apply Poison to the target equal this amount.
     @Override
     public int onAttackToChangeDamage(DamageInfo info, int damageAmount, AbstractCreature target) {
-        this.addToTop(new ApplyPowerAction(target, info.owner, new PoisonPower(target, AbstractDungeon.player, damageAmount)));
+        this.addToTop(new ApplyPowerAction(target, info.owner, new PoisonPower(target, info.owner, damageAmount)));
         return 0;
     }
 

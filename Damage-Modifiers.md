@@ -33,7 +33,7 @@ DamageModifierHelper.java comes packaged with bound versions of all Base Game da
 
 
 ### Example Modifier
-This modifier heals the damage dealer equal to unblocked damage dealt
+This modifier heals the damage dealer equal to unblocked damage dealt. If it is applied to a card it will also add a tooltip and a descriptor to the card.
 ```Java
 public class LeechDamage extends AbstractDamageModifier {
     public static final String ID = YourModID.makeID("LeechDamage");

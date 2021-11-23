@@ -1,6 +1,6 @@
 ### Making Damage Modifiers
 
-To make a custom damage modifier, simply create a new class that extends AbstractDamageModifier and override the functions you wish to use. A full list of hooks provided are at the bottom of the page.
+To make a custom damage modifier, simply create a new class that extends AbstractDamageModifier and override the functions you wish to use. By default, damage modifiers will **automatically bind when applied to a card**, requiring no special functions to work. This functionality can be overridden if you wish to manually control when damage modifiers activate. Damage modifiers can be applied to just about anything else, such as monsters or relics, though binding must be done manually in these cases. A full list of hooks provided are at the bottom of the page.
 
 ### Using Damage Modifiers
 
@@ -12,7 +12,7 @@ To use a Damage Modifier on a card, stance, relic, orb, etc, first add the Damag
         DamageModifierManager.addModifier(this, new FireDamage());
     }
 ```
-Then any time you want your object to use its modified damage, bind the object to the Damage Info (preferably) **OR** the action (if there is no Damage Info, such as with DamageAllEnemiesAction).
+Then any time you want your object to use its modified damage, bind the object to the Damage Info **OR** the action (if there is no Damage Info, such as with DamageAllEnemiesAction). Again, cards will handle this step automatically by default, and no extra steps from the modder are required.
 ```Java
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
@@ -24,7 +24,7 @@ DamageModifierHelper.java comes packaged with bound versions of all Base Game da
 ```Java
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        MyComplicatedAction action = new MyComplicatedAction(p, p.hand.size(), getAverageMonsterHP(), true);
+        MyComplicatedAction action = new MyComplicatedAction(p, p.hand.size(), getAverageMonsterHP(), p.currentHealth >= 42);
         DamageModifierHelper.bindAction(this, action)
         this.addToBot(action);
     }
@@ -33,13 +33,21 @@ DamageModifierHelper.java comes packaged with bound versions of all Base Game da
 
 
 ### Example Modifier
-This modifier ignores Block and applies Poison instead of dealing damage to the target. If the object is a card then it also adds a Poison keyword and descriptor to the card using Icons
+This modifier ignores Block and applies Poison instead of dealing damage to the target. If the object is a card then it also adds a Poison keyword and descriptor to the card using Icons. This modifier also allows you disabling automatic binding, which we will see a use case for in the card example below.
 ```Java
 public class PoisonDamage extends AbstractDamageModifier {
     public static final String ID = YourModID.makeID("PoisonDamage");
     public final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
 
     TooltipInfo poisonTooltip = null;
+
+    public PoisonDamage() {
+        this(true);
+    }
+
+    public PoisonDamage(boolean autoBind) {
+        this.automaticBindingForCards = autoBind;
+    }
 
     @Override
     public boolean ignoresBlock() {
@@ -95,7 +103,7 @@ public class PoisonShock extends AbstractDynamicCard {
     public PoisonShock() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         baseDamage = damage = DAMAGE;
-        DamageModifierManager.addModifier(this, new PoisonDamage());
+        DamageModifierManager.addModifier(this, new PoisonDamage(false)); //We disable auto binding here so the mod doesnt apply to both hits
     }
 
     // Actions the card should do.

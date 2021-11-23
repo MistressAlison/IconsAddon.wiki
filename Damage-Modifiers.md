@@ -43,6 +43,7 @@ public class LeechDamage extends AbstractDamageModifier {
 
     public LeechDamage() {}
 
+    //This hook grabs the lastDamageTaken once it is updated upon attacking the monster. This lets us heal the attacker equal to the damage that was actually dealt to the target
     @Override
     public void onLastDamageTakenUpdate(DamageInfo info, int lastDamageTaken, int overkillAmount, AbstractCreature targetHit) {
         if (lastDamageTaken > 0) {
@@ -50,6 +51,7 @@ public class LeechDamage extends AbstractDamageModifier {
         }
     }
 
+    //This hook allows up to add a custom tooltip to any cards it is added to. In this case, we are using cardstrings to get the localized data
     @Override
     public TooltipInfo getCustomTooltip() {
         if (leechTooltip == null) {
@@ -58,10 +60,17 @@ public class LeechDamage extends AbstractDamageModifier {
         return leechTooltip;
     }
 
+    //This allows us to add a descriptor to the card, so it was originally an Attack, it will now read "Attack | Leech"
     @Override
     public String getCardDescriptor() {
         return cardStrings.NAME;
     }
+
+    //Overriding this to true tells us that this damage mod is considered part of the card and not just something added on to the card later. If you ever add a damage modifier during the initialization of a card, it should be inherent. 
+    public boolean isInherent() {
+        return true;
+    }
+
 }
 ```
 **Accompanying Json**
@@ -141,11 +150,13 @@ public class PoisonDamage extends AbstractDamageModifier {
         this.automaticBindingForCards = autoBind;
     }
 
+    //A simple override allows this damage to directly ignore any Block the target has
     @Override
     public boolean ignoresBlock() {
         return true;
     }
 
+    //Using onAttackToChangeDamage here will grab the damage that would have been dealt and allows us to modify it, returning 0. Since we have the damage amount at this point, we can also simply apply the Poison to the target equal to the damage we would have done.
     @Override
     public int onAttackToChangeDamage(DamageInfo info, int damageAmount, AbstractCreature target) {
         this.addToTop(new ApplyPowerAction(target, info.owner, new PoisonPower(target, AbstractDungeon.player, damageAmount)));
@@ -163,6 +174,10 @@ public class PoisonDamage extends AbstractDamageModifier {
     @Override
     public String getCardDescriptor() {
         return cardStrings.NAME;
+    }
+
+    public boolean isInherent() {
+        return true;
     }
 }
 ```

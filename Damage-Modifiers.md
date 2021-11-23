@@ -129,7 +129,18 @@ public class PoisonShock extends AbstractDynamicCard {
 ### All Hooks
 The hooks provided are as follows.
 ```Java
-    public boolean ignoresBlock() {
+public short priority = 0;
+    public boolean automaticBindingForCards = true;
+
+    public boolean isInherent() {
+        return false;
+    }
+
+    public boolean ignoresBlock(AbstractCreature target) {
+        return false;
+    }
+
+    public boolean ignoresTempHP(AbstractCreature target) {
         return false;
     }
 
@@ -137,38 +148,38 @@ The hooks provided are as follows.
         return false;
     }
 
-    public float atDamageGive(float damage, DamageType type, AbstractCreature target, AbstractCard card) {
-        return damage; //Only used for AbstractCard.calculateDamage() as of Version 0.0.5
+    public boolean affectsDamageType(DamageInfo.DamageType type) {
+        return true;
     }
 
-    public float atDamageFinalGive(float damage, DamageType type, AbstractCreature target, AbstractCard card) {
-        return damage; //Only used for AbstractCard.calculateDamage() as of Version 0.0.5
+    public float atDamageGive(float damage, DamageInfo.DamageType type, AbstractCreature target, AbstractCard card) {
+        return damage;
     }
 
-    public void onAttack(DamageInfo info, int damageAmount, AbstractCreature target) {
+    public float atDamageFinalGive(float damage, DamageInfo.DamageType type, AbstractCreature target, AbstractCard card) {
+        return damage;
     }
+
+    public void onAttack(DamageInfo info, int damageAmount, AbstractCreature target) {}
 
     public int onAttackToChangeDamage(DamageInfo info, int damageAmount, AbstractCreature target) {
         return damageAmount;
     }
 
-    public void onDamageModifiedByBlock(DamageInfo info, int unblockedAmount, int blockedAmount, AbstractCreature target) {
-    }
+    public void onDamageModifiedByBlock(DamageInfo info, int unblockedAmount, int blockedAmount, AbstractCreature target) {}
+
+    public void onLastDamageTakenUpdate(DamageInfo info, int lastDamageTaken, int overkillAmount, AbstractCreature target) {}
 
     public String getCardDescriptor() {
         return null;
     }
 
-    public TooltipInfo getCustomTooltip() {
-        return null;
+    public ArrayList<TooltipInfo> getCustomTooltips() {
+        return new ArrayList<>();
     }
 
     public boolean removeWhenActivated() {
         return false;
-    }
-
-    public int priority() {
-        return 0;
     }
 
     protected void addToTop(AbstractGameAction action) {
@@ -178,4 +189,11 @@ The hooks provided are as follows.
     protected void addToBot(AbstractGameAction action) {
         AbstractDungeon.actionManager.addToBottom(action);
     }
+
+    @Override
+    public int compareTo(AbstractDamageModifier other) {
+        return this.priority - other.priority;
+    }
+
+    public abstract AbstractDamageModifier makeCopy();
 ```

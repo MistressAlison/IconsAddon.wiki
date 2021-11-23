@@ -90,7 +90,7 @@ public class LifeTap extends AbstractDynamicCard {
     private static final int DAMAGE = 8;
     private static final int UPGRADE_PLUS_DMG = 2;
 
-    public PoisonShock() {
+    public LifeTap() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         baseDamage = damage = DAMAGE;
         DamageModifierManager.addModifier(this, new LeechDamage());

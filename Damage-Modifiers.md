@@ -62,7 +62,7 @@ public class PoisonDamage extends AbstractDamageModifier {
 
     @Override
     public TooltipInfo getCustomTooltip() {
-        if (poisonTooltip  == null) {
+        if (poisonTooltip == null) {
             poisonTooltip = new TooltipInfo(cardStrings.DESCRIPTION, cardStrings.EXTENDED_DESCRIPTION[0]);
         }
         return poisonTooltip;

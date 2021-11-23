@@ -56,7 +56,7 @@ public class PoisonDamage extends AbstractDamageModifier {
 
     @Override
     public int onAttackToChangeDamage(DamageInfo info, int damageAmount, AbstractCreature target) {
-        this.addToTop(new ApplyPowerAction(target, AbstractDungeon.player, new PoisonPower(target, AbstractDungeon.player, damageAmount)));
+        this.addToTop(new ApplyPowerAction(target, info.owner, new PoisonPower(target, AbstractDungeon.player, damageAmount)));
         return 0;
     }
 
